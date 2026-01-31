@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENTINEL - System Monitor</title>
+    <link rel="stylesheet" href="/static/dashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="background-grid"></div>
+    <div class="holographic-overlay"></div>
+    
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-container">
+                <div class="logo-ring"></div>
+                <h1 class="logo">SENTINEL</h1>
+            </div>
+            <div class="status-badge" id="overallStatus">
+                <div class="pulse-ring"></div>
+                <span class="status-text">INITIALIZING</span>
+            </div>
+        </header>
+
+        <!-- Main Grid -->
+        <div class="dashboard-grid">
+            <!-- CPU Temperature Card -->
+            <div class="metric-card card-3d" id="tempCard">
+                <div class="card-glow"></div>
+                <div class="card-header">
+                    <div class="icon-container">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/>
+                        </svg>
+                    </div>
+                    <h2>CPU TEMPERATURE</h2>
+                </div>
+                <div class="metric-value">
+                    <span class="value" id="cpuTemp">--</span>
+                    <span class="unit">°C</span>
+                </div>
+                <div class="holographic-bar">
+                    <div class="bar-fill" id="tempBar"></div>
+                    <div class="bar-particles" id="tempParticles"></div>
+                </div>
+                <div class="threshold-info">
+                    <span class="threshold-label">WARNING: 60°C</span>
+                    <span class="threshold-label">CRITICAL: 70°C</span>
+                </div>
+            </div>
+
+            <!-- RAM Usage Card -->
+            <div class="metric-card card-3d" id="ramCard">
+                <div class="card-glow"></div>
+                <div class="card-header">
+                    <div class="icon-container">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <rect x="2" y="7" width="20" height="14" rx="2"/>
+                            <path d="M6 11v2M10 11v2M14 11v2M18 11v2"/>
+                        </svg>
+                    </div>
+                    <h2>MEMORY USAGE</h2>
+                </div>
+                <div class="metric-value">
+                    <span class="value" id="ramUsage">--</span>
+                    <span class="unit">%</span>
+                </div>
+                <div class="holographic-bar">
+                    <div class="bar-fill" id="ramBar"></div>
+                    <div class="bar-particles" id="ramParticles"></div>
+                </div>
+                <div class="threshold-info">
+                    <span class="threshold-label">WARNING: 80%</span>
+                    <span class="threshold-label">CRITICAL: 90%</span>
+                </div>
+            </div>
+
+            <!-- 3D System Status Visualization -->
+            <div class="visualization-card card-3d">
+                <div class="card-glow"></div>
+                <h2 class="card-title">SYSTEM STATUS</h2>
+                <div class="holographic-sphere" id="statusSphere">
+                    <div class="sphere-ring ring-1"></div>
+                    <div class="sphere-ring ring-2"></div>
+                    <div class="sphere-ring ring-3"></div>
+                    <div class="sphere-core"></div>
+                    <div class="sphere-particles"></div>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-label">UPTIME</div>
+                        <div class="stat-value" id="uptime">--</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">AVG TEMP</div>
+                        <div class="stat-value" id="avgTemp">--°C</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">AVG RAM</div>
+                        <div class="stat-value" id="avgRam">--%</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">ALERTS</div>
+                        <div class="stat-value" id="totalAlerts">--</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alert Log -->
+            <div class="alert-log-card card-3d">
+                <div class="card-glow"></div>
+                <h2 class="card-title">ALERT HISTORY</h2>
+                <div class="alert-log" id="alertLog">
+                    <div class="no-alerts">No alerts recorded</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-info">
+                <span>Last Update: <span id="lastUpdate">--</span></span>
+                <span>•</span>
+                <span>Auto-refresh: 5s</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="/static/dashboard.js"></script>
+</body>
+</html>

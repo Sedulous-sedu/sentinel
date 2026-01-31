@@ -1,0 +1,27 @@
+[Unit]
+Description=Sentinel System Monitor - CPU Temperature and RAM Usage Monitor
+After=network.target
+Documentation=https://github.com/yourusername/sentinel
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+WorkingDirectory=/home/pi/sentinel
+ExecStart=/usr/bin/python3 /home/pi/sentinel/sentinel.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=sentinel
+
+# Security and resource limits
+Nice=19
+CPUQuota=10%
+MemoryLimit=50M
+
+# Restart policy
+StartLimitIntervalSec=0
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,30 @@
+[Unit]
+Description=Sentinel GUI Server - Web Dashboard for System Monitor
+After=network.target
+Documentation=https://github.com/Sedulous-sedu/sentinel
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+WorkingDirectory=/home/pi/sentinel
+ExecStart=/usr/bin/python3 /home/pi/sentinel/sentinel_server.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=sentinel-gui
+
+# Environment
+Environment="FLASK_ENV=production"
+
+# Security and resource limits
+Nice=19
+CPUQuota=20%
+MemoryLimit=100M
+
+# Restart policy
+StartLimitIntervalSec=0
+
+[Install]
+WantedBy=multi-user.target
